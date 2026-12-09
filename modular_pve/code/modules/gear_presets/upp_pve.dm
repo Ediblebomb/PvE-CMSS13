@@ -3,6 +3,7 @@
 /datum/equipment_preset/uscm/pfc/upp
 	name = "UPP Squad Infantryman"
 	assignment = JOB_SQUAD_MARINE_UPP
+	rank = JOB_SQUAD_MARINE_UPP
 	paygrades = list(PAY_SHORT_UE2 = JOB_PLAYTIME_TIER_0)
 	access = list(ACCESS_UPP_GENERAL)
 	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_CHINESE)
@@ -16,17 +17,14 @@
 	name = parent_type::name + " (E1 Rank)"
 	paygrades = list(PAY_SHORT_UE1 = JOB_PLAYTIME_TIER_0)
 
-/datum/equipment_preset/upp/rifleman
-	name = "UPP Squad Rifleman (Equipped, Type 71)"
+/datum/equipment_preset/uscm/pfc/upp/equipped
+	name = "UPP Squad Infantryman (Equipped, Type 71)"
 	flags = EQUIPMENT_PRESET_EXTRA|EQUIPMENT_PRESET_MARINE
-	assignment = JOB_SQUAD_MARINE
-	role_comm_title = "RFN"
-	rank = JOB_SQUAD_MARINE
-	paygrades = list(PAY_SHORT_UE1 = JOB_PLAYTIME_TIER_0)
-	skills = /datum/skills/pfc
-	access = list(ACCESS_UPP_GENERAL)
 
-/datum/equipment_preset/upp/rifleman/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/pfc/upp/equipped/load_status(mob/living/carbon/human/new_human)
+	new_human.nutrition = NUTRITION_NORMAL
+
+/datum/equipment_preset/uscm/pfc/upp/equipped/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -58,10 +56,10 @@
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/firstaid/full/alternate, WEAR_L_STORE)
 
 
-/datum/equipment_preset/upp/rifleman/ag80
-	name = "UPP Squad Rifleman (Equipped, AG80)"
+/datum/equipment_preset/uscm/pfc/upp/equipped/ag80
+	name = "UPP Squad Infantryman (Equipped, AG80)"
 
-/datum/equipment_preset/upp/rifleman/ag80/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/pfc/upp/equipped/ag80/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -91,10 +89,10 @@
 	new_human.equip_to_slot_or_del(new /obj/item/ammo_magazine/rifle/ag80, WEAR_IN_R_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/firstaid/full/alternate, WEAR_L_STORE)
 
-/datum/equipment_preset/upp/rifleman/eva
-	name = "UPP Squad Rifleman (Equipped, EVA)"
+/datum/equipment_preset/uscm/pfc/upp/equipped/eva
+	name = "UPP Squad Infantryman (Equipped, EVA)"
 
-/datum/equipment_preset/upp/rifleman/eva/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/pfc/upp/equipped/eva/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -123,10 +121,10 @@
 	new_human.equip_to_slot_or_del(new /obj/item/ammo_magazine/rifle/ag80, WEAR_IN_R_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/firstaid/full/alternate, WEAR_L_STORE)
 
-/datum/equipment_preset/upp/rifleman/at
+/datum/equipment_preset/uscm/pfc/upp/equipped/at
 	name = "UPP Anti-Tank Gunner"
 
-/datum/equipment_preset/upp/rifleman/at/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/pfc/upp/equipped/at/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -168,6 +166,7 @@
 	name = "UPP Squad Machinegunner"
 	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_MACHINEGUN)
 	assignment = JOB_SQUAD_SMARTGUN_UPP
+	rank = JOB_SQUAD_SMARTGUN_UPP
 	paygrades = list(PAY_SHORT_UE4 = JOB_PLAYTIME_TIER_0)
 	role_comm_title = "MG"
 	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_CHINESE)
@@ -189,17 +188,14 @@
 	name = parent_type::name + " (E1 Rank)"
 	paygrades = list(PAY_SHORT_UE1 = JOB_PLAYTIME_TIER_0)
 
-/datum/equipment_preset/upp/machinegunner
+/datum/equipment_preset/uscm/sg/upp/equipped
 	name = "UPP Squad Machinegunner (Equipped)"
 	flags = EQUIPMENT_PRESET_EXTRA|EQUIPMENT_PRESET_MARINE
-	assignment = "Machinegunner"
-	role_comm_title = "MG"
-	rank = JOB_SQUAD_SMARTGUN_UPP
-	paygrades = list(PAY_SHORT_UE3 = JOB_PLAYTIME_TIER_0)
-	skills = /datum/skills/smartgunner
-	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_MACHINEGUN)
 
-/datum/equipment_preset/upp/machinegunner/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/sg/upp/equipped/load_status(mob/living/carbon/human/new_human)
+	new_human.nutrition = NUTRITION_NORMAL
+
+/datum/equipment_preset/uscm/sg/upp/equipped/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//face
@@ -226,10 +222,10 @@
 	var/uppvetsidearm = prob(50) ? /obj/item/storage/belt/gun/type47/t73 : /obj/item/storage/belt/gun/type47/np92
 	new_human.equip_to_slot_or_del(new uppvetsidearm, WEAR_WAIST) // 50/50 np92 or t73
 
-/datum/equipment_preset/upp/machinegunner/heap
+/datum/equipment_preset/uscm/sg/upp/equipped/heap
 	name = "UPP Squad Machinegunner (Equipped, HEAP)"
 
-/datum/equipment_preset/upp/machinegunner/heap/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/sg/upp/equipped/heap/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//face
@@ -261,6 +257,7 @@
 /datum/equipment_preset/uscm/tl/upp
 	name = "UPP Squad Sergeant"
 	assignment = JOB_SQUAD_TEAM_LEADER_UPP
+	rank = JOB_SQUAD_TEAM_LEADER_UPP
 	role_comm_title = "SqSgt"
 	paygrades = list(PAY_SHORT_UE5 = JOB_PLAYTIME_TIER_0)
 	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_TLPREP)
@@ -275,18 +272,14 @@
 	name = parent_type::name + " (E4 Rank)"
 	paygrades = list(PAY_SHORT_UE4 = JOB_PLAYTIME_TIER_0)
 
-/datum/equipment_preset/upp/squadlead
+/datum/equipment_preset/uscm/tl/upp/equipped
 	name = "UPP Squad Sergeant (Equipped)"
 	flags = EQUIPMENT_PRESET_EXTRA|EQUIPMENT_PRESET_MARINE
-	paygrades = list(PAY_SHORT_UE4 = JOB_PLAYTIME_TIER_0, PAY_SHORT_UE5 = JOB_PLAYTIME_TIER_1)
-	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_TLPREP)
-	assignment = JOB_SQUAD_TEAM_LEADER
-	rank = JOB_SQUAD_TEAM_LEADER
-	faction_group = list(FACTION_UPP)
-	faction = FACTION_UPP
-	role_comm_title = "SQSGT"
 
-/datum/equipment_preset/upp/squadlead/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/tl/upp/equipped/load_status(mob/living/carbon/human/new_human)
+	new_human.nutrition = NUTRITION_NORMAL
+
+/datum/equipment_preset/uscm/tl/upp/equipped/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -324,6 +317,7 @@
 	paygrades = list(PAY_SHORT_UE4 = JOB_PLAYTIME_TIER_0)
 	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_MEDPREP, ACCESS_UPP_MEDICAL)
 	assignment = JOB_SQUAD_MEDIC_UPP
+	rank = JOB_SQUAD_MEDIC_UPP
 	role_comm_title = "PltStr"
 	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_CHINESE)
 	faction_group = list(FACTION_UPP)
@@ -344,17 +338,14 @@
 	name = parent_type::name + " (E1 Rank)"
 	paygrades = list(PAY_SHORT_UE1 = JOB_PLAYTIME_TIER_0)
 
-/datum/equipment_preset/upp/sanitar
+/datum/equipment_preset/uscm/medic/upp/equipped
 	name = "UPP Squad Sanitar (Equipped)"
 	flags = EQUIPMENT_PRESET_EXTRA|EQUIPMENT_PRESET_MARINE
-	assignment = "Sanitar"
-	role_comm_title ="SNITR"
-	rank = JOB_SQUAD_MEDIC_UPP
-	paygrades = list(PAY_SHORT_UE3 = JOB_PLAYTIME_TIER_0)
-	skills = /datum/skills/combat_medic
-	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_MEDICAL, ACCESS_UPP_MEDPREP)
 
-/datum/equipment_preset/upp/sanitar/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/medic/upp/equipped/load_status(mob/living/carbon/human/new_human)
+	new_human.nutrition = NUTRITION_NORMAL
+
+/datum/equipment_preset/uscm/medic/upp/equipped/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -400,6 +391,7 @@
 /datum/equipment_preset/uscm/leader/upp
 	name = "UPP Platoon Sergeant"
 	assignment = JOB_SQUAD_LEADER_UPP
+	rank = JOB_SQUAD_LEADER_UPP
 	role_comm_title = "PltSgt"
 	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_LEADERSHIP, ACCESS_UPP_FLIGHT)
 	paygrades = list(PAY_SHORT_UE7 = JOB_PLAYTIME_TIER_0)
@@ -414,19 +406,14 @@
 	name = parent_type::name + " (E6 Rank)"
 	paygrades = list(PAY_SHORT_UE6 = JOB_PLAYTIME_TIER_0)
 
-/datum/equipment_preset/upp/navallead
+/datum/equipment_preset/uscm/leader/upp/equipped
 	name = "UPP Platoon Sergeant (Equipped)"
 	flags = EQUIPMENT_PRESET_EXTRA|EQUIPMENT_PRESET_MARINE
-	assignment = JOB_SQUAD_LEADER
-	role_comm_title = "PLTSGT"
-	rank = JOB_SQUAD_LEADER
-	paygrades = list(PAY_SHORT_UE6 = JOB_PLAYTIME_TIER_0, PAY_SHORT_UE7 = JOB_PLAYTIME_TIER_1)
-	skills = /datum/skills/SL
-	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_ENGLISH, LANGUAGE_CHINESE)
-	access = list(ACCESS_UPP_GENERAL, ACCESS_UPP_ARMORY, ACCESS_UPP_FLIGHT, ACCESS_UPP_SQUAD_ONE, ACCESS_UPP_SQUAD_TWO, ACCESS_UPP_LEADERSHIP, ACCESS_UPP_MEDPREP, ACCESS_UPP_TLPREP)
-	minimap_icon = "leader"
 
-/datum/equipment_preset/upp/navallead/load_gear(mob/living/carbon/human/new_human)
+/datum/equipment_preset/uscm/leader/upp/equipped/load_status(mob/living/carbon/human/new_human)
+	new_human.nutrition = NUTRITION_NORMAL
+
+/datum/equipment_preset/uscm/leader/upp/equipped/load_gear(mob/living/carbon/human/new_human)
 
 	new_human.undershirt = "Naval Infantry Telnyashka"
 	//back
@@ -462,6 +449,8 @@
 /datum/equipment_preset/uscm_ship/so/upp
 	name = "UPP Platoon Commander (PltCo)"
 	idtype = /obj/item/card/id/dogtag
+	assignment = JOB_SO_UPP
+	rank = JOB_SO_UPP
 	languages = list(LANGUAGE_RUSSIAN, LANGUAGE_CHINESE, LANGUAGE_ENGLISH)
 	paygrades = list(PAY_SHORT_UO2 = JOB_PLAYTIME_TIER_0)
 	faction_group = list(FACTION_UPP)

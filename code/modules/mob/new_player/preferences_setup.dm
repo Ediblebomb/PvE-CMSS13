@@ -278,15 +278,15 @@
 			return /datum/equipment_preset/uscm_ship/di
 //UPP Platoon
 		if(JOB_SQUAD_MARINE_UPP)
-			return /datum/equipment_preset/upp/rifleman
+			return /datum/equipment_preset/uscm/pfc/upp/equipped
 		if(JOB_SQUAD_LEADER_UPP)
-			return /datum/equipment_preset/upp/navallead
+			return /datum/equipment_preset/uscm/leader/upp/equipped
 		if(JOB_SQUAD_MEDIC_UPP)
-			return /datum/equipment_preset/upp/sanitar
+			return /datum/equipment_preset/uscm/medic/upp/equipped
 		if(JOB_SQUAD_SMARTGUN_UPP)
-			return /datum/equipment_preset/upp/machinegunner
+			return /datum/equipment_preset/uscm/sg/upp/equipped
 		if(JOB_SQUAD_TEAM_LEADER_UPP)
-			return /datum/equipment_preset/upp/squadlead
+			return /datum/equipment_preset/uscm/tl/upp/equipped
 		if(JOB_SO_UPP)
 			return /datum/equipment_preset/uscm_ship/so/upp/equipped
 //FORECON Squad

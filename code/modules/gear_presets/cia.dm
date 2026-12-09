@@ -221,16 +221,16 @@
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/construction/low_grade_full, WEAR_L_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/storage/pouch/firstaid/ert, WEAR_R_STORE)
 
-/datum/equipment_preset/upp/rifleman/cia
+/datum/equipment_preset/uscm/pfc/upp/equipped/cia
 	name = "CIA Spy (UPP Rifleman)"
 	flags = EQUIPMENT_PRESET_EXTRA
 	skills = /datum/skills/cia
 
-/datum/equipment_preset/upp/rifleman/New()
+/datum/equipment_preset/uscm/pfc/upp/equipped/New()
 	. = ..()
 	access = get_access(ACCESS_LIST_CLF_BASE) + list(ACCESS_CIA)
 
-/datum/equipment_preset/upp/rifleman/cia/load_gear(mob/living/carbon/human/new_human, client/mob_client)
+/datum/equipment_preset/uscm/pfc/upp/equipped/cia/load_gear(mob/living/carbon/human/new_human, client/mob_client)
 	. = ..()
 	new_human.equip_to_slot_or_del(new /obj/item/device/portable_vendor/antag/cia/covert, WEAR_IN_BACK)
 

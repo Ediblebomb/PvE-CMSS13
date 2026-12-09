@@ -34,27 +34,27 @@
 /datum/human_ai_equipment_preset/upp/rifleman
 	name = "UPP Squad Rifleman"
 	desc = "The standard UPP soldier. These guys are equipped well enough to fight most forces."
-	path = /datum/equipment_preset/upp/rifleman
+	path = /datum/equipment_preset/uscm/pfc/upp/equipped
 
 /datum/human_ai_equipment_preset/upp/rifleman/ag80
 	name = "UPP Squad Rifleman - AG80"
 	desc = "The standard UPP soldier. These guys are equipped well enough to fight most forces."
-	path = /datum/equipment_preset/upp/rifleman/ag80
+	path = /datum/equipment_preset/uscm/pfc/upp/equipped/ag80
 
 /datum/human_ai_equipment_preset/upp/rifleman/eva
 	name = "UPP Squad Rifleman - EVA"
 	desc = "The standard UPP soldier. These guys are equipped well enough to fight most forces. EVA equipped"
-	path = /datum/equipment_preset/upp/rifleman/eva
+	path = /datum/equipment_preset/uscm/pfc/upp/equipped/eva
 
 /datum/human_ai_equipment_preset/upp/machinegunner
 	name = "UPP Squad Machinegunner"
 	desc = "The UPP’s answer to the USCM’s smartgunner. About as strong, can gun down unaware marines easily. This one shoots standard 10x27mm."
-	path = /datum/equipment_preset/upp/machinegunner
+	path = /datum/equipment_preset/uscm/sg/upp/equipped
 
 /datum/human_ai_equipment_preset/upp/at
 	name = "UPP Squad Anti-Tank"
 	desc = "UPP RPG armed soldier, otherwise similarly equipped as standard"
-	path = /datum/equipment_preset/upp/rifleman/at
+	path = /datum/equipment_preset/uscm/pfc/upp/equipped/at
 
 /datum/human_ai_equipment_preset/upp/combat_synth
 	name = "UPP Synthetic Commando"
@@ -64,19 +64,19 @@
 /datum/human_ai_equipment_preset/upp/medic
 	name = "UPP Squad Sanitar"
 	desc = "The guy who tries to keep the rest of the team alive. Comes equipped with medical supplies, though they don’t always live long enough to do treatment."
-	path = /datum/equipment_preset/upp/sanitar
+	path = /datum/equipment_preset/uscm/medic/upp/equipped
 
 // Add medical synth here eventually
 
 /datum/human_ai_equipment_preset/upp/sergeant
 	name = "UPP Squad Sergeant"
 	desc = "The leader of a UPP squad. Functionally very similar to squad riflemen."
-	path = /datum/equipment_preset/upp/squadlead
+	path = /datum/equipment_preset/uscm/tl/upp/equipped
 
 /datum/human_ai_equipment_preset/upp/platoon_sergeant
 	name = "UPP Platoon Sergeant"
 	desc = "The leader of a UPP Platoon. Functionally very similar to squad riflemen."
-	path = /datum/equipment_preset/upp/navallead
+	path = /datum/equipment_preset/uscm/leader/upp/equipped
 
 /datum/human_ai_equipment_preset/upp/military_police
 	name = "UPP - Military Police"
